@@ -11,7 +11,7 @@
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script>
-    tailwind.config = {
+    if (typeof tailwind !== 'undefined') tailwind.config = {
       theme: {
         extend: {
           colors: {
@@ -402,30 +402,34 @@
     <!-- 动态粒子连线与跳动光束 Canvas -->
     <canvas id="login-particle-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
 
-    <!-- 科技感矢量流动折线背景 -->
+    <!-- 非对称多层次纹路感矢量流动背景 -->
     <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-85" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="bi-line-blue" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.06" />
-          <stop offset="50%" stop-color="#0284c7" stop-opacity="0.45" />
-          <stop offset="100%" stop-color="#4f46e5" stop-opacity="0.08" />
+        <linearGradient id="bi-line-blue" x1="0%" y1="0%" x2="100%" y2="25%">
+          <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.05" />
+          <stop offset="45%" stop-color="#0284c7" stop-opacity="0.38" />
+          <stop offset="100%" stop-color="#4f46e5" stop-opacity="0.06" />
         </linearGradient>
-        <linearGradient id="bi-line-slate" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#94a3b8" stop-opacity="0.08" />
-          <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.28" />
-          <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.06" />
+        <linearGradient id="bi-line-slate" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.06" />
+          <stop offset="55%" stop-color="#6366f1" stop-opacity="0.24" />
+          <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.04" />
         </linearGradient>
       </defs>
-      <path d="M-40,150 L240,150 L320,86 L790,86 L870,150 L1480,150" fill="none" stroke="url(#bi-line-blue)" stroke-width="1.4" />
-      <path d="M-40,150 L240,150 L320,86 L790,86 L870,150 L1480,150" fill="none" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="2" class="tech-pulse-line" />
-      <path d="M-40,750 L310,750 L400,670 L990,670 L1080,750 L1480,750" fill="none" stroke="url(#bi-line-blue)" stroke-width="1.4" />
-      <path d="M-40,750 L310,750 L400,670 L990,670 L1080,750 L1480,750" fill="none" stroke="#6366f1" stroke-opacity="0.45" stroke-width="2" class="tech-pulse-line" />
-      <path d="M180,0 L180,900" fill="none" stroke="url(#bi-line-slate)" stroke-width="1" stroke-dasharray="5 5" />
-      <path d="M1260,0 L1260,900" fill="none" stroke="url(#bi-line-slate)" stroke-width="1" stroke-dasharray="5 5" />
-      <circle cx="320" cy="86" r="3.5" fill="#0ea5e9" fill-opacity="0.6" />
-      <circle cx="790" cy="86" r="3.5" fill="#4f46e5" fill-opacity="0.6" />
-      <circle cx="400" cy="670" r="3.5" fill="#2563eb" fill-opacity="0.55" />
-      <circle cx="990" cy="670" r="3.5" fill="#0ea5e9" fill-opacity="0.55" />
+      <!-- 左上至右中斜向多层纹理流线 -->
+      <path d="M-60,210 C180,190 290,72 520,108 C760,146 920,40 1210,132 C1330,170 1420,145 1500,120" fill="none" stroke="url(#bi-line-blue)" stroke-width="1.3" />
+      <path d="M-60,232 C195,208 310,94 535,128 C775,164 935,62 1225,154 C1345,190 1435,162 1500,142" fill="none" stroke="#38bdf8" stroke-opacity="0.34" stroke-width="1.1" class="tech-pulse-line" />
+      <path d="M-60,254 C210,226 330,116 550,148 C790,182 950,84 1240,176 C1360,210 1450,180 1500,164" fill="none" stroke="url(#bi-line-slate)" stroke-width="0.9" />
+      <!-- 右下偏置织物/等高线纹路 -->
+      <path d="M-40,790 C220,745 430,835 680,715 C890,615 1120,765 1490,625" fill="none" stroke="url(#bi-line-blue)" stroke-width="1.5" />
+      <path d="M-40,814 C235,768 445,856 695,738 C905,638 1135,788 1490,648" fill="none" stroke="#6366f1" stroke-opacity="0.32" stroke-width="1.2" class="tech-pulse-line" />
+      <path d="M-40,838 C250,790 460,876 710,760 C920,660 1150,810 1490,670" fill="none" stroke="url(#bi-line-slate)" stroke-width="0.9" />
+      <!-- 非对称细斜向纹理参考线 -->
+      <path d="M110,-20 L315,920" fill="none" stroke="url(#bi-line-slate)" stroke-width="0.8" stroke-dasharray="4 6" />
+      <path d="M1190,-20 L1020,920" fill="none" stroke="url(#bi-line-slate)" stroke-width="0.8" stroke-dasharray="3 7" />
+      <circle cx="520" cy="108" r="3" fill="#0ea5e9" fill-opacity="0.55" />
+      <circle cx="1210" cy="132" r="2.5" fill="#4f46e5" fill-opacity="0.5" />
+      <circle cx="680" cy="715" r="3.2" fill="#2563eb" fill-opacity="0.5" />
     </svg>
 
     <!-- 3D 立体倾斜舞台 -->
@@ -546,7 +550,7 @@
       </div>
       <div>
         <h1 class="text-base font-bold text-gray-900 leading-tight">商品智能化配码补单系统</h1>
-        <p class="text-[11px] text-gray-500">基于统一货号的多表秒级聚合引擎 (支持50万+行大数据分析)</p>
+        <p class="text-[11px] text-gray-500">基于统一货号的多表秒级聚合引擎 (支持80万行以内超快流式加载与大数据分析)</p>
       </div>
     </div>
     
@@ -705,7 +709,7 @@
                 </div>
                 <div class="text-[10px] text-gray-400 mb-1.5">Sheet名称含: 商品资料 / 商品 / 资料</div>
                 <p class="text-gray-600 leading-relaxed font-mono text-[10.5px]">
-                  <strong>标准字段：</strong>货号、图片链接、年份、季节、二级类目、四级类目、货品状态、统一货号、是否同款
+                  <strong>标准字段：</strong>货号、图片链接、年份、季节、二级类目、四级类目、货品状态、统一货号、是否同款、统一货号设计号
                 </p>
               </div>
               <div class="mt-2 text-[10px] text-amber-700 bg-amber-50 p-1.5 rounded">
@@ -1030,7 +1034,7 @@
             <span>水平横向打印</span>
           </button>
         </div>
-        <h2 class="text-base font-bold text-gray-900 tracking-wide text-center">【TOPN款颜色库销占比】</h2>
+        <h2 class="text-base font-bold text-gray-900 tracking-wide text-center">【TOPN款颜色库销占比】-春夏款销售日期选3-8月，秋冬款销售日期选9-2月</h2>
         <div class="text-xs text-gray-500 flex items-center justify-end space-x-3">
           <span class="flex items-center"><span class="w-2.5 h-2.5 rounded bg-amber-200 border border-amber-400 mr-1"></span>售罄率&lt;30%</span>
           <span class="flex items-center"><span class="w-2.5 h-2.5 rounded bg-rose-200 border border-rose-400 mr-1"></span>低周转-低售罄</span>
@@ -1580,6 +1584,11 @@
       return ch ? String(ch).trim() : '';
     }
 
+    function getArticleDesignCode(uCode) {
+      const p = STORE.products && STORE.products.get(uCode);
+      return (p && p.designCode) ? String(p.designCode).trim() : '';
+    }
+
     function getArticleFixedReplenishmentTotal(uCode) {
       const articleState = REPLENISH_STATE.get(uCode);
       if (articleState && articleState.fixedTotal !== null && articleState.fixedTotal !== undefined) {
@@ -1798,6 +1807,8 @@
       let width = 0;
       let height = 0;
       let particles = [];
+      let ribbonWaves = [];
+      let flowTick = 0;
       let mouse = { x: -9999, y: -9999 };
       let rafId = null;
 
@@ -1815,6 +1826,19 @@
           r: 1.5 + Math.random() * 2.2,
           phase: Math.random() * Math.PI * 2
         }));
+
+        // 非对称多层纹路波浪线（营造有机丝绸/等高线纹路质感，避免上下左右对称）
+        ribbonWaves = [
+          { yRatio: 0.16, slope: -0.06, amp: 24, freq: 0.0042, speed: 0.015, phase: 0.4, alpha: 0.16, width: 1.4, color: '14, 165, 233' },
+          { yRatio: 0.185, slope: -0.055, amp: 20, freq: 0.0048, speed: 0.013, phase: 1.1, alpha: 0.11, width: 0.9, color: '56, 189, 248' },
+          { yRatio: 0.21, slope: -0.05, amp: 17, freq: 0.0052, speed: 0.011, phase: 1.8, alpha: 0.08, width: 0.8, color: '99, 102, 241' },
+          { yRatio: 0.37, slope: 0.08, amp: 32, freq: 0.0034, speed: -0.012, phase: 2.3, alpha: 0.12, width: 1.2, color: '2, 132, 199' },
+          { yRatio: 0.395, slope: 0.075, amp: 28, freq: 0.0038, speed: -0.010, phase: 2.9, alpha: 0.08, width: 0.8, color: '79, 70, 229' },
+          { yRatio: 0.64, slope: -0.09, amp: 36, freq: 0.0031, speed: 0.014, phase: 0.9, alpha: 0.14, width: 1.3, color: '37, 99, 235' },
+          { yRatio: 0.668, slope: -0.085, amp: 30, freq: 0.0035, speed: 0.012, phase: 1.5, alpha: 0.09, width: 0.9, color: '14, 165, 233' },
+          { yRatio: 0.695, slope: -0.08, amp: 25, freq: 0.0039, speed: 0.010, phase: 2.1, alpha: 0.07, width: 0.7, color: '99, 102, 241' },
+          { yRatio: 0.84, slope: 0.045, amp: 22, freq: 0.0046, speed: -0.016, phase: 3.4, alpha: 0.13, width: 1.1, color: '14, 165, 233' }
+        ];
       }
 
       function drawFrame() {
@@ -1823,6 +1847,26 @@
           return;
         }
         ctx.clearRect(0, 0, width, height);
+        flowTick += 1;
+
+        // 绘制非对称动态纹路曲线
+        for (let w = 0; w < ribbonWaves.length; w++) {
+          const rw = ribbonWaves[w];
+          ctx.beginPath();
+          const step = 28;
+          for (let x = -20; x <= width + 20; x += step) {
+            const normX = x / Math.max(1, width) - 0.5;
+            const yBase = height * rw.yRatio + normX * height * rw.slope;
+            const wave1 = Math.sin(x * rw.freq + flowTick * rw.speed + rw.phase) * rw.amp;
+            const wave2 = Math.cos(x * rw.freq * 0.57 - flowTick * rw.speed * 0.7 + rw.phase * 1.3) * (rw.amp * 0.45);
+            const y = yBase + wave1 + wave2;
+            if (x === -20) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = `rgba(${rw.color}, ${rw.alpha})`;
+          ctx.lineWidth = rw.width;
+          ctx.stroke();
+        }
 
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i];
@@ -2418,7 +2462,7 @@
     function buildStandardSampleWorkbook(withData = true) {
       const wb = XLSX.utils.book_new();
       const prodRows = [
-        ['货号', '图片链接', '年份', '季节', '二级类目', '四级类目', '货品状态', '统一货号', '是否同款']
+        ['货号', '图片链接', '年份', '季节', '二级类目', '四级类目', '货品状态', '统一货号', '是否同款', '统一货号设计号']
       ];
       const salesRows = [
         ['货号', '颜色', '尺码', '店铺', '条码', '日期', '退货量', '退货额', '销量', '销额', '店铺归类', '统一货号']
@@ -2438,8 +2482,8 @@
 
       if (withData) {
         prodRows.push(
-          ['G15M852058', 'https://placehold.co/120x120/fef3c7/b45309?text=G15M852058', '2026', '四季', '鞋类', '户外休闲鞋', '新品', 'G15M852058', '是'],
-          ['G16M171046', 'https://placehold.co/120x120/e0f2fe/0369a1?text=G16M171046', '2026', '四季', '鞋类', '户外休闲鞋', '正常在售', 'G16M171046', '是']
+          ['G15M852058', 'https://placehold.co/120x120/fef3c7/b45309?text=G15M852058', '2026', '四季', '鞋类', '户外休闲鞋', '新品', 'G15M852058', '是', 'SJ-852058'],
+          ['G16M171046', 'https://placehold.co/120x120/e0f2fe/0369a1?text=G16M171046', '2026', '四季', '鞋类', '户外休闲鞋', '正常在售', 'G16M171046', '是', 'SJ-171046']
         );
         salesRows.push(
           ['G15M852058', '米白/黑', '40', '骆驼天猫旗舰店', '690001', '2026-10-15', 2, 598, 420, 125580, '天猫旗舰店', 'G15M852058'],
@@ -2549,6 +2593,806 @@
       return { dateStr: s, yearStr: s.substring(0, 4) || '' };
     }
 
+    // 80万行级超快Excel解析引擎：优先启用Web Worker后台多线程 + 密集矩阵数组(AOA)直接索引 + 流水实时预聚合
+    let EXCEL_WORKER_URL = null;
+    function getExcelWorkerUrl() {
+      if (EXCEL_WORKER_URL) return EXCEL_WORKER_URL;
+      const workerCode = `
+        importScripts('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js');
+        function cleanCode(val) {
+          if (val === undefined || val === null || val === '') return '';
+          if (typeof val === 'number') return String(val);
+          return String(val).trim().replace(/\\.0+$/, '').toUpperCase();
+        }
+        function cleanSize(val) {
+          if (val === undefined || val === null || val === '') return '';
+          if (typeof val === 'number') return String(val);
+          return String(val).trim().replace(/\\.0+$/, '');
+        }
+        function parseSafeNumber(val) {
+          if (typeof val === 'number') return isNaN(val) ? 0 : val;
+          if (!val) return 0;
+          const s = String(val);
+          const num = parseFloat(s.indexOf(',') !== -1 ? s.replace(/,/g, '').trim() : s.trim());
+          return isNaN(num) ? 0 : num;
+        }
+        const dateCache = new Map();
+        function parseSafeDate(raw) {
+          if (raw === undefined || raw === null || raw === '') return { dateStr: '', yearStr: '' };
+          const cached = dateCache.get(raw);
+          if (cached !== undefined) return cached;
+          let res;
+          if (typeof raw === 'number' && raw > 25000 && raw < 75000) {
+            const d = new Date((Math.floor(raw) - 25569) * 86400000);
+            const y = d.getUTCFullYear();
+            const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+            const day = String(d.getUTCDate()).padStart(2, '0');
+            res = { dateStr: y + '-' + m + '-' + day, yearStr: String(y) };
+          } else {
+            const s = String(raw).trim().split(/\\s+/)[0].replace(/[./年月]/g, '-').replace(/日/g, '');
+            if (s.length === 10 && s.charCodeAt(4) === 45 && s.charCodeAt(7) === 45) {
+              res = { dateStr: s, yearStr: s.substring(0, 4) };
+            } else {
+              const parts = s.split('-');
+              if (parts.length >= 3 && parts[0].length === 4) {
+                const y = parts[0];
+                const m = parts[1].padStart(2, '0');
+                const d = parts[2].substring(0, 2).padStart(2, '0');
+                res = { dateStr: y + '-' + m + '-' + d, yearStr: y };
+              } else {
+                res = { dateStr: s, yearStr: s.substring(0, 4) || '' };
+              }
+            }
+          }
+          if (dateCache.size < 20000) dateCache.set(raw, res);
+          return res;
+        }
+        function findColIdx(headers, names) {
+          for (let i = 0; i < names.length; i++) {
+            const idx = headers.indexOf(names[i]);
+            if (idx !== -1) return idx;
+          }
+          for (let i = 0; i < headers.length; i++) {
+            const h = headers[i];
+            if (h && names.some(n => h.indexOf(n) !== -1)) return i;
+          }
+          return -1;
+        }
+        function getSheetAOA(sheet) {
+          if (!sheet) return [];
+          if (Array.isArray(sheet['!data'])) return sheet['!data'];
+          return XLSX.utils.sheet_to_json(sheet, { header: 1, raw: true, defval: '' });
+        }
+        function readCell(row, idx) {
+          if (idx < 0 || !row || idx >= row.length) return '';
+          const c = row[idx];
+          if (c === null || c === undefined) return '';
+          if (typeof c === 'object') return c.v !== undefined ? c.v : (c.w !== undefined ? c.w : '');
+          return c;
+        }
+        self.onmessage = function(e) {
+          try {
+            const buffer = e.data.buffer;
+            self.postMessage({ type: 'progress', pct: 25, step: '高速读取二进制工作簿流...' });
+            const wb = XLSX.read(buffer, {
+              type: 'array',
+              dense: true,
+              cellStyles: false,
+              cellFormula: false,
+              cellHTML: false,
+              cellNF: false,
+              cellText: false
+            });
+            self.postMessage({ type: 'progress', pct: 55, step: '矩阵列索引直读与80万行级高速聚合...' });
+
+            const findSheet = (kws) => {
+              const name = wb.SheetNames.find(n => kws.some(k => n.toLowerCase().includes(k.toLowerCase())));
+              return name ? wb.Sheets[name] : null;
+            };
+
+            const storeMapping = [];
+            const storeMapLocal = new Map();
+            const sAux = findSheet(['辅助', '映射', 'mapping']);
+            if (sAux) {
+              const aoa = getSheetAOA(sAux);
+              if (aoa.length > 1) {
+                const headers = aoa[0].map( idx => String(readCell(aoa[0], idx) || '').trim() );
+                const hRow = aoa[0];
+                const hText = [];
+                for (let c = 0; c < hRow.length; c++) hText.push(String(readCell(hRow, c) || '').trim());
+                const cSt = hText.indexOf('店铺');
+                const cStClass = hText.indexOf('店铺归类');
+                if (cSt !== -1 && cStClass !== -1) {
+                  for (let r = 1; r < aoa.length; r++) {
+                    const row = aoa[r];
+                    if (!row) continue;
+                    const st = String(readCell(row, cSt) || '').trim();
+                    const stClass = String(readCell(row, cStClass) || '').trim();
+                    if (st && stClass) {
+                      storeMapLocal.set(st, stClass);
+                      storeMapping.push([st, stClass]);
+                    }
+                  }
+                }
+              }
+            }
+
+            const products = [];
+            const codeToUnifiedLocal = new Map();
+            const designByUnifiedLocal = new Map();
+            const sProd = findSheet(['商品资料', '商品', '资料', 'product']);
+            if (sProd) {
+              const aoa = getSheetAOA(sProd);
+              if (aoa.length > 1) {
+                const hRow = aoa[0];
+                const hText = [];
+                for (let c = 0; c < hRow.length; c++) hText.push(String(readCell(hRow, c) || '').trim());
+                const cOrig = findColIdx(hText, ['货号']);
+                const cUCode = findColIdx(hText, ['统一货号']);
+                const cDesign = findColIdx(hText, ['统一货号设计号', '设计号']);
+                const cImg = findColIdx(hText, ['图片链接', '图片']);
+                const cYear = findColIdx(hText, ['年份']);
+                const cSeason = findColIdx(hText, ['季节']);
+                const cCat2 = findColIdx(hText, ['二级类目']);
+                const cCat4 = findColIdx(hText, ['四级类目', '商品类目']);
+                const cStatus = findColIdx(hText, ['货品状态', '新旧款']);
+                const cSame = findColIdx(hText, ['是否同款']);
+
+                for (let r = 1; r < aoa.length; r++) {
+                  const row = aoa[r];
+                  if (!row) continue;
+                  const orig = cleanCode(readCell(row, cOrig));
+                  const uCode = cleanCode(readCell(row, cUCode)) || orig;
+                  if (!uCode) continue;
+                  if (orig) codeToUnifiedLocal.set(orig, uCode);
+                  codeToUnifiedLocal.set(uCode, uCode);
+                  const rawDesign = String(readCell(row, cDesign) || '').trim();
+                  if (rawDesign && !designByUnifiedLocal.has(uCode)) {
+                    designByUnifiedLocal.set(uCode, rawDesign);
+                  }
+                  const designCode = rawDesign || designByUnifiedLocal.get(uCode) || '';
+                  products.push({
+                    unifiedCode: uCode,
+                    originalCode: orig || uCode,
+                    designCode,
+                    imgUrl: String(readCell(row, cImg) || ('https://placehold.co/120x120/f8fafc/64748b?text=' + uCode)).trim(),
+                    year: String(readCell(row, cYear) || '').trim(),
+                    season: String(readCell(row, cSeason) || '').trim(),
+                    cat2: String(readCell(row, cCat2) || '').trim(),
+                    cat4: String(readCell(row, cCat4) || '').trim(),
+                    status: String(readCell(row, cStatus) || '').trim(),
+                    isSame: String(readCell(row, cSame) || '').trim()
+                  });
+                }
+                for (let i = 0; i < products.length; i++) {
+                  if (!products[i].designCode && designByUnifiedLocal.has(products[i].unifiedCode)) {
+                    products[i].designCode = designByUnifiedLocal.get(products[i].unifiedCode);
+                  }
+                }
+              }
+            }
+
+            let replenishmentRowCount = 0;
+            let replenishmentSheetFound = false;
+            const replenishmentEntries = [];
+            const replenishmentChannelEntries = [];
+            const replenishSheetName = wb.SheetNames.find(name => /补单表|补单数据|补货单|replenishment|restock/i.test(name))
+              || wb.SheetNames.find(name => name.includes('补单'));
+            const sReplenishment = replenishSheetName ? wb.Sheets[replenishSheetName] : null;
+            if (sReplenishment) {
+              const aoa = getSheetAOA(sReplenishment);
+              if (aoa.length > 0) {
+                const hRow = aoa[0] || [];
+                const hText = [];
+                for (let c = 0; c < hRow.length; c++) hText.push(String(readCell(hRow, c) || '').trim());
+                const cQty = findColIdx(hText, ['补单数量', '补单量', '订货数量']);
+                const cCh = findColIdx(hText, ['补单渠道', '补货渠道', '渠道']);
+                const cArt = hText.indexOf('货号');
+                const cUni = hText.indexOf('统一货号');
+                if (cQty !== -1 && (cArt !== -1 || cUni !== -1)) {
+                  replenishmentSheetFound = true;
+                  const repMap = new Map();
+                  const repChMap = new Map();
+                  for (let r = 1; r < aoa.length; r++) {
+                    const row = aoa[r];
+                    if (!row) continue;
+                    const rawArticle = cleanCode(readCell(row, cArt));
+                    const rawUnified = cleanCode(readCell(row, cUni));
+                    const uCode = rawUnified || codeToUnifiedLocal.get(rawArticle) || rawArticle;
+                    if (!uCode) continue;
+                    const qty = parseSafeNumber(readCell(row, cQty));
+                    const chVal = cCh !== -1 ? String(readCell(row, cCh) || '').trim() : '';
+                    if (rawArticle) codeToUnifiedLocal.set(rawArticle, uCode);
+                    codeToUnifiedLocal.set(uCode, uCode);
+                    repMap.set(uCode, (repMap.get(uCode) || 0) + qty);
+                    if (chVal) {
+                      const prevCh = repChMap.get(uCode) || '';
+                      const parts = prevCh ? prevCh.split(' / ') : [];
+                      if (!parts.includes(chVal)) {
+                        parts.push(chVal);
+                        repChMap.set(uCode, parts.join(' / '));
+                      }
+                    }
+                    replenishmentRowCount++;
+                  }
+                  repMap.forEach((v, k) => replenishmentEntries.push([k, v]));
+                  repChMap.forEach((v, k) => replenishmentChannelEntries.push([k, v]));
+                }
+              }
+            }
+
+            const stockMapLocal = new Map();
+            const sStock = findSheet(['库存数据', '库存', 'stock']);
+            if (sStock) {
+              const aoa = getSheetAOA(sStock);
+              if (aoa.length > 1) {
+                const hRow = aoa[0];
+                const hText = [];
+                for (let c = 0; c < hRow.length; c++) hText.push(String(readCell(hRow, c) || '').trim());
+                const cUni = hText.indexOf('统一货号');
+                const cArt = hText.indexOf('货号');
+                const cCol = findColIdx(hText, ['颜色']);
+                const cSz = findColIdx(hText, ['尺码']);
+                const cIn = findColIdx(hText, ['在仓库存', '现库存']);
+                const cTr = findColIdx(hText, ['在途库存', '未出']);
+                for (let r = 1; r < aoa.length; r++) {
+                  const row = aoa[r];
+                  if (!row) continue;
+                  const rawCode = cleanCode(readCell(row, cUni)) || cleanCode(readCell(row, cArt));
+                  const uCode = codeToUnifiedLocal.get(rawCode) || rawCode;
+                  if (!uCode) continue;
+                  const color = String(readCell(row, cCol) || '标准色').trim();
+                  const size = cleanSize(readCell(row, cSz) || '均码');
+                  const inStock = parseSafeNumber(readCell(row, cIn));
+                  const inTransit = parseSafeNumber(readCell(row, cTr));
+                  const key = uCode + '||' + color + '||' + size;
+                  const exist = stockMapLocal.get(key);
+                  if (exist) {
+                    exist[0] += inStock;
+                    exist[1] += inTransit;
+                  } else {
+                    stockMapLocal.set(key, [inStock, inTransit]);
+                  }
+                }
+              }
+            }
+
+            const outMapLocal = new Map();
+            const sOut = findSheet(['缺货数据', '缺货', 'outstock']);
+            if (sOut) {
+              const aoa = getSheetAOA(sOut);
+              if (aoa.length > 1) {
+                const hRow = aoa[0];
+                const hText = [];
+                for (let c = 0; c < hRow.length; c++) hText.push(String(readCell(hRow, c) || '').trim());
+                const cUni = hText.indexOf('统一货号');
+                const cArt = hText.indexOf('货号');
+                const cCol = findColIdx(hText, ['颜色']);
+                const cSz = findColIdx(hText, ['尺码']);
+                const cOut = findColIdx(hText, ['缺货数量', '缺货']);
+                for (let r = 1; r < aoa.length; r++) {
+                  const row = aoa[r];
+                  if (!row) continue;
+                  const rawCode = cleanCode(readCell(row, cUni)) || cleanCode(readCell(row, cArt));
+                  const uCode = codeToUnifiedLocal.get(rawCode) || rawCode;
+                  if (!uCode) continue;
+                  const color = String(readCell(row, cCol) || '标准色').trim();
+                  const size = cleanSize(readCell(row, cSz) || '均码');
+                  const outQty = parseSafeNumber(readCell(row, cOut));
+                  const key = uCode + '||' + color + '||' + size;
+                  outMapLocal.set(key, (outMapLocal.get(key) || 0) + outQty);
+                }
+              }
+            }
+
+            self.postMessage({ type: 'progress', pct: 78, step: '正在高速扫描并压缩百万级销售流水...' });
+
+            const sSales = findSheet(['销售数据', '销售', '流水', 'sales']) || wb.Sheets[wb.SheetNames[0]];
+            let minD = '';
+            let maxD = '';
+            let rawSalesRowCount = 0;
+            // 按 (统一货号 + 颜色 + 尺码 + 店铺归类 + 日期) 实时预聚合，将80万行流水压缩至数千/数万条聚合流水，极大提升后续筛选与渲染速度
+            const salesPreAgg = new Map();
+            if (sSales) {
+              const aoa = getSheetAOA(sSales);
+              if (aoa.length > 1) {
+                const hRow = aoa[0];
+                const hText = [];
+                for (let c = 0; c < hRow.length; c++) hText.push(String(readCell(hRow, c) || '').trim());
+                const cUni = hText.indexOf('统一货号');
+                const cArt = hText.indexOf('货号');
+                const cCol = findColIdx(hText, ['颜色']);
+                const cSz = findColIdx(hText, ['尺码']);
+                const cSt = hText.indexOf('店铺');
+                const cStClass = hText.indexOf('店铺归类');
+                const cDate = findColIdx(hText, ['日期', '销售日期']);
+                const cSales = findColIdx(hText, ['销量', '销售数量']);
+
+                const totalRows = aoa.length - 1;
+                const reportStep = Math.max(50000, Math.floor(totalRows / 5));
+
+                for (let r = 1; r < aoa.length; r++) {
+                  const row = aoa[r];
+                  if (!row) continue;
+                  const uRaw = cUni !== -1 ? readCell(row, cUni) : '';
+                  const aRaw = cArt !== -1 ? readCell(row, cArt) : '';
+                  const rawCode = cleanCode(uRaw || aRaw);
+                  if (!rawCode) continue;
+                  const uCode = codeToUnifiedLocal.get(rawCode) || rawCode;
+                  const color = String(readCell(row, cCol) || '标准色').trim();
+                  const size = cleanSize(readCell(row, cSz) || '均码');
+                  const rawStore = cSt !== -1 ? String(readCell(row, cSt) || '').trim() : '';
+                  const rawStoreClass = cStClass !== -1 ? String(readCell(row, cStClass) || '').trim() : '';
+                  const storeClass = rawStoreClass || storeMapLocal.get(rawStore) || rawStore || '全渠道';
+                  const { dateStr, yearStr } = parseSafeDate(readCell(row, cDate));
+                  const sales = parseSafeNumber(readCell(row, cSales));
+                  rawSalesRowCount++;
+
+                  if (dateStr) {
+                    if (!minD || dateStr < minD) minD = dateStr;
+                    if (!maxD || dateStr > maxD) maxD = dateStr;
+                  }
+
+                  const aggKey = uCode + '\t' + color + '\t' + size + '\t' + storeClass + '\t' + dateStr;
+                  const exist = salesPreAgg.get(aggKey);
+                  if (exist) {
+                    exist.sales += sales;
+                  } else {
+                    salesPreAgg.set(aggKey, { uCode, color, size, storeClass, dateStr, yearStr, sales });
+                  }
+
+                  if (r % reportStep === 0) {
+                    const p = Math.min(95, 78 + Math.round((r / totalRows) * 17));
+                    self.postMessage({ type: 'progress', pct: p, step: '已高速扫描 ' + r.toLocaleString() + ' / ' + totalRows.toLocaleString() + ' 行流水...' });
+                  }
+                }
+              }
+            }
+
+            const codeToUnifiedEntries = Array.from(codeToUnifiedLocal.entries());
+            const stockEntries = Array.from(stockMapLocal.entries());
+            const outEntries = Array.from(outMapLocal.entries());
+            const salesList = Array.from(salesPreAgg.values());
+
+            self.postMessage({
+              type: 'done',
+              storeMapping,
+              products,
+              codeToUnifiedEntries,
+              replenishmentRowCount,
+              replenishmentSheetFound,
+              replenishmentEntries,
+              replenishmentChannelEntries,
+              stockEntries,
+              outEntries,
+              salesList,
+              rawSalesRowCount,
+              minD,
+              maxD
+            });
+          } catch (err) {
+            self.postMessage({ type: 'error', message: err && err.message ? err.message : String(err) });
+          }
+        };
+      `;
+      try {
+        const blob = new Blob([workerCode], { type: 'application/javascript' });
+        EXCEL_WORKER_URL = URL.createObjectURL(blob);
+      } catch (e) {
+        EXCEL_WORKER_URL = null;
+      }
+      return EXCEL_WORKER_URL;
+    }
+
+    function applyParsedWorkbookPayload(payload) {
+      STORE.products.clear();
+      STORE.codeToUnified.clear();
+      STORE.salesList = [];
+      STORE.stockMap.clear();
+      STORE.outMap.clear();
+      STORE.replenishmentMap.clear();
+      STORE.replenishmentChannelMap.clear();
+      STORE.replenishChannels.clear();
+      ARTICLE_DATE_FILTERS.clear();
+      STORE.storeMapping.clear();
+      STORE.stockColorsByArticle.clear();
+      STORE.categories.clear();
+      STORE.stores.clear();
+      STORE.statuses.clear();
+      STORE.seasons.clear();
+      STORE.years.clear();
+      CACHED_AGG_ITEMS = null;
+      REPLENISH_STATE.clear();
+
+      const sizeSet = new Set(STORE.availableSizes);
+
+      (payload.storeMapping || []).forEach(([st, stClass]) => {
+        STORE.storeMapping.set(st, stClass);
+      });
+
+      (payload.codeToUnifiedEntries || []).forEach(([k, v]) => {
+        STORE.codeToUnified.set(k, v);
+      });
+
+      (payload.products || []).forEach(pObj => {
+        const prev = STORE.products.get(pObj.unifiedCode);
+        if (prev && !pObj.designCode && prev.designCode) {
+          pObj.designCode = prev.designCode;
+        }
+        STORE.products.set(pObj.unifiedCode, pObj);
+        if (pObj.cat4) STORE.categories.add(pObj.cat4);
+        if (pObj.status) STORE.statuses.add(pObj.status);
+        if (pObj.season) STORE.seasons.add(pObj.season);
+        if (pObj.year) STORE.years.add(pObj.year);
+      });
+
+      (payload.replenishmentEntries || []).forEach(([uCode, qty]) => {
+        STORE.replenishmentMap.set(uCode, qty);
+      });
+
+      (payload.replenishmentChannelEntries || []).forEach(([uCode, chStr]) => {
+        STORE.replenishmentChannelMap.set(uCode, chStr);
+        chStr.split(' / ').map(s => s.trim()).filter(Boolean).forEach(ch => STORE.replenishChannels.add(ch));
+      });
+
+      (payload.stockEntries || []).forEach(([key, arr]) => {
+        STORE.stockMap.set(key, { inStock: arr[0], inTransit: arr[1] });
+        const parts = key.split('||');
+        if (parts[0] && parts[1]) registerArticleColor(parts[0], parts[1]);
+        if (parts[2]) sizeSet.add(parts[2]);
+      });
+
+      (payload.outEntries || []).forEach(([key, outQty]) => {
+        STORE.outMap.set(key, outQty);
+        const parts = key.split('||');
+        if (parts[0] && parts[1]) registerArticleColor(parts[0], parts[1]);
+      });
+
+      STORE.salesList = payload.salesList || [];
+      for (let i = 0; i < STORE.salesList.length; i++) {
+        const r = STORE.salesList[i];
+        if (!STORE.products.has(r.uCode)) {
+          STORE.products.set(r.uCode, {
+            unifiedCode: r.uCode,
+            originalCode: r.uCode,
+            designCode: '',
+            imgUrl: `https://placehold.co/120x120/f8fafc/64748b?text=${r.uCode}`,
+            year: r.yearStr || '2026',
+            season: '四季',
+            cat2: '鞋类',
+            cat4: '未分类',
+            status: '正常在售',
+            isSame: '是'
+          });
+        }
+        if (r.size) sizeSet.add(r.size);
+      }
+
+      if (payload.minD && payload.maxD) {
+        STORE.detectedMinDate = payload.minD;
+        STORE.detectedMaxDate = payload.maxD;
+        FILTERS.dateStart = payload.minD;
+        FILTERS.dateEnd = payload.maxD;
+        document.getElementById('filter-date-start').value = payload.minD;
+        document.getElementById('filter-date-end').value = payload.maxD;
+      }
+
+      STORE.availableSizes = Array.from(sizeSet).sort((a, b) => (parseFloat(a) || 0) - (parseFloat(b) || 0));
+      STORE.expandedArticles.clear();
+      Array.from(STORE.products.keys()).slice(0, 2).forEach(k => STORE.expandedArticles.add(k));
+
+      refreshSalesMetadata();
+      updateDropdownOptions();
+      FILTERS.currentPage = 1;
+      document.getElementById('loading-overlay').classList.add('hidden');
+      renderAll(true);
+      const rawCount = payload.rawSalesRowCount || STORE.salesList.length;
+      showToast(`超快解析成功！扫描 ${rawCount.toLocaleString()} 条销售流水（预聚合为 ${STORE.salesList.length.toLocaleString()} 个计算节点）、${(payload.replenishmentRowCount || 0).toLocaleString()} 条补单记录，共 ${STORE.products.size} 款商品！${payload.replenishmentSheetFound ? '' : '未识别到补单表，补单数量默认为0。'}`);
+    }
+
+    function parseWorkbookOnMainThreadFast(buffer) {
+      const wb = XLSX.read(buffer, {
+        type: 'array',
+        dense: true,
+        cellStyles: false,
+        cellFormula: false,
+        cellHTML: false,
+        cellNF: false,
+        cellText: false
+      });
+
+      const findSheet = (kws) => {
+        const name = wb.SheetNames.find(n => kws.some(k => n.toLowerCase().includes(k.toLowerCase())));
+        return name ? wb.Sheets[name] : null;
+      };
+      const getSheetAOA = (sheet) => {
+        if (!sheet) return [];
+        if (Array.isArray(sheet['!data'])) return sheet['!data'];
+        return XLSX.utils.sheet_to_json(sheet, { header: 1, raw: true, defval: '' });
+      };
+      const readCell = (row, idx) => {
+        if (idx < 0 || !row || idx >= row.length) return '';
+        const c = row[idx];
+        if (c === null || c === undefined) return '';
+        if (typeof c === 'object') return c.v !== undefined ? c.v : (c.w !== undefined ? c.w : '');
+        return c;
+      };
+      const findColIdx = (headers, names) => {
+        for (let i = 0; i < names.length; i++) {
+          const idx = headers.indexOf(names[i]);
+          if (idx !== -1) return idx;
+        }
+        for (let i = 0; i < headers.length; i++) {
+          const h = headers[i];
+          if (h && names.some(n => h.indexOf(n) !== -1)) return i;
+        }
+        return -1;
+      };
+
+      const storeMapping = [];
+      const storeMapLocal = new Map();
+      const sAux = findSheet(['辅助', '映射', 'mapping']);
+      if (sAux) {
+        const aoa = getSheetAOA(sAux);
+        if (aoa.length > 1) {
+          const hRow = aoa[0];
+          const hText = hRow.map((_, idx) => String(readCell(hRow, idx) || '').trim());
+          const cSt = hText.indexOf('店铺');
+          const cStClass = hText.indexOf('店铺归类');
+          if (cSt !== -1 && cStClass !== -1) {
+            for (let r = 1; r < aoa.length; r++) {
+              const row = aoa[r];
+              if (!row) continue;
+              const st = String(readCell(row, cSt) || '').trim();
+              const stClass = String(readCell(row, cStClass) || '').trim();
+              if (st && stClass) {
+                storeMapLocal.set(st, stClass);
+                storeMapping.push([st, stClass]);
+              }
+            }
+          }
+        }
+      }
+
+      const products = [];
+      const codeToUnifiedLocal = new Map();
+      const designByUnifiedLocal = new Map();
+      const sProd = findSheet(['商品资料', '商品', '资料', 'product']);
+      if (sProd) {
+        const aoa = getSheetAOA(sProd);
+        if (aoa.length > 1) {
+          const hRow = aoa[0];
+          const hText = hRow.map((_, idx) => String(readCell(hRow, idx) || '').trim());
+          const cOrig = findColIdx(hText, ['货号']);
+          const cUCode = findColIdx(hText, ['统一货号']);
+          const cDesign = findColIdx(hText, ['统一货号设计号', '设计号']);
+          const cImg = findColIdx(hText, ['图片链接', '图片']);
+          const cYear = findColIdx(hText, ['年份']);
+          const cSeason = findColIdx(hText, ['季节']);
+          const cCat2 = findColIdx(hText, ['二级类目']);
+          const cCat4 = findColIdx(hText, ['四级类目', '商品类目']);
+          const cStatus = findColIdx(hText, ['货品状态', '新旧款']);
+          const cSame = findColIdx(hText, ['是否同款']);
+
+          for (let r = 1; r < aoa.length; r++) {
+            const row = aoa[r];
+            if (!row) continue;
+            const orig = cleanCode(readCell(row, cOrig));
+            const uCode = cleanCode(readCell(row, cUCode)) || orig;
+            if (!uCode) continue;
+            if (orig) codeToUnifiedLocal.set(orig, uCode);
+            codeToUnifiedLocal.set(uCode, uCode);
+            const rawDesign = String(readCell(row, cDesign) || '').trim();
+            if (rawDesign && !designByUnifiedLocal.has(uCode)) {
+              designByUnifiedLocal.set(uCode, rawDesign);
+            }
+            const designCode = rawDesign || designByUnifiedLocal.get(uCode) || '';
+            products.push({
+              unifiedCode: uCode,
+              originalCode: orig || uCode,
+              designCode,
+              imgUrl: String(readCell(row, cImg) || `https://placehold.co/120x120/f8fafc/64748b?text=${uCode}`).trim(),
+              year: String(readCell(row, cYear) || '').trim(),
+              season: String(readCell(row, cSeason) || '').trim(),
+              cat2: String(readCell(row, cCat2) || '').trim(),
+              cat4: String(readCell(row, cCat4) || '').trim(),
+              status: String(readCell(row, cStatus) || '').trim(),
+              isSame: String(readCell(row, cSame) || '').trim()
+            });
+          }
+          products.forEach(p => {
+            if (!p.designCode && designByUnifiedLocal.has(p.unifiedCode)) {
+              p.designCode = designByUnifiedLocal.get(p.unifiedCode);
+            }
+          });
+        }
+      }
+
+      let replenishmentRowCount = 0;
+      let replenishmentSheetFound = false;
+      const replenishmentEntries = [];
+      const replenishmentChannelEntries = [];
+      const replenishSheetName = wb.SheetNames.find(name => /补单表|补单数据|补货单|replenishment|restock/i.test(name))
+        || wb.SheetNames.find(name => name.includes('补单'));
+      const sReplenishment = replenishSheetName ? wb.Sheets[replenishSheetName] : null;
+      if (sReplenishment) {
+        const aoa = getSheetAOA(sReplenishment);
+        if (aoa.length > 0) {
+          const hRow = aoa[0] || [];
+          const hText = hRow.map((_, idx) => String(readCell(hRow, idx) || '').trim());
+          const cQty = findColIdx(hText, ['补单数量', '补单量', '订货数量']);
+          const cCh = findColIdx(hText, ['补单渠道', '补货渠道', '渠道']);
+          const cArt = hText.indexOf('货号');
+          const cUni = hText.indexOf('统一货号');
+          if (cQty !== -1 && (cArt !== -1 || cUni !== -1)) {
+            replenishmentSheetFound = true;
+            const repMap = new Map();
+            const repChMap = new Map();
+            for (let r = 1; r < aoa.length; r++) {
+              const row = aoa[r];
+              if (!row) continue;
+              const rawArticle = cleanCode(readCell(row, cArt));
+              const rawUnified = cleanCode(readCell(row, cUni));
+              const uCode = rawUnified || codeToUnifiedLocal.get(rawArticle) || rawArticle;
+              if (!uCode) continue;
+              const qty = parseSafeNumber(readCell(row, cQty));
+              const chVal = cCh !== -1 ? String(readCell(row, cCh) || '').trim() : '';
+              if (rawArticle) codeToUnifiedLocal.set(rawArticle, uCode);
+              codeToUnifiedLocal.set(uCode, uCode);
+              repMap.set(uCode, (repMap.get(uCode) || 0) + qty);
+              if (chVal) {
+                const prevCh = repChMap.get(uCode) || '';
+                const parts = prevCh ? prevCh.split(' / ') : [];
+                if (!parts.includes(chVal)) {
+                  parts.push(chVal);
+                  repChMap.set(uCode, parts.join(' / '));
+                }
+              }
+              replenishmentRowCount++;
+            }
+            repMap.forEach((v, k) => replenishmentEntries.push([k, v]));
+            repChMap.forEach((v, k) => replenishmentChannelEntries.push([k, v]));
+          }
+        }
+      }
+
+      const stockMapLocal = new Map();
+      const sStock = findSheet(['库存数据', '库存', 'stock']);
+      if (sStock) {
+        const aoa = getSheetAOA(sStock);
+        if (aoa.length > 1) {
+          const hRow = aoa[0];
+          const hText = hRow.map((_, idx) => String(readCell(hRow, idx) || '').trim());
+          const cUni = hText.indexOf('统一货号');
+          const cArt = hText.indexOf('货号');
+          const cCol = findColIdx(hText, ['颜色']);
+          const cSz = findColIdx(hText, ['尺码']);
+          const cIn = findColIdx(hText, ['在仓库存', '现库存']);
+          const cTr = findColIdx(hText, ['在途库存', '未出']);
+          for (let r = 1; r < aoa.length; r++) {
+            const row = aoa[r];
+            if (!row) continue;
+            const rawCode = cleanCode(readCell(row, cUni)) || cleanCode(readCell(row, cArt));
+            const uCode = codeToUnifiedLocal.get(rawCode) || rawCode;
+            if (!uCode) continue;
+            const color = String(readCell(row, cCol) || '标准色').trim();
+            const size = cleanSize(readCell(row, cSz) || '均码');
+            const inStock = parseSafeNumber(readCell(row, cIn));
+            const inTransit = parseSafeNumber(readCell(row, cTr));
+            const key = `${uCode}||${color}||${size}`;
+            const exist = stockMapLocal.get(key);
+            if (exist) {
+              exist[0] += inStock;
+              exist[1] += inTransit;
+            } else {
+              stockMapLocal.set(key, [inStock, inTransit]);
+            }
+          }
+        }
+      }
+
+      const outMapLocal = new Map();
+      const sOut = findSheet(['缺货数据', '缺货', 'outstock']);
+      if (sOut) {
+        const aoa = getSheetAOA(sOut);
+        if (aoa.length > 1) {
+          const hRow = aoa[0];
+          const hText = hRow.map((_, idx) => String(readCell(hRow, idx) || '').trim());
+          const cUni = hText.indexOf('统一货号');
+          const cArt = hText.indexOf('货号');
+          const cCol = findColIdx(hText, ['颜色']);
+          const cSz = findColIdx(hText, ['尺码']);
+          const cOut = findColIdx(hText, ['缺货数量', '缺货']);
+          for (let r = 1; r < aoa.length; r++) {
+            const row = aoa[r];
+            if (!row) continue;
+            const rawCode = cleanCode(readCell(row, cUni)) || cleanCode(readCell(row, cArt));
+            const uCode = codeToUnifiedLocal.get(rawCode) || rawCode;
+            if (!uCode) continue;
+            const color = String(readCell(row, cCol) || '标准色').trim();
+            const size = cleanSize(readCell(row, cSz) || '均码');
+            const outQty = parseSafeNumber(readCell(row, cOut));
+            const key = `${uCode}||${color}||${size}`;
+            outMapLocal.set(key, (outMapLocal.get(key) || 0) + outQty);
+          }
+        }
+      }
+
+      const sSales = findSheet(['销售数据', '销售', '流水', 'sales']) || wb.Sheets[wb.SheetNames[0]];
+      let minD = '';
+      let maxD = '';
+      let rawSalesRowCount = 0;
+      const salesPreAgg = new Map();
+      const dateCacheLocal = new Map();
+      if (sSales) {
+        const aoa = getSheetAOA(sSales);
+        if (aoa.length > 1) {
+          const hRow = aoa[0];
+          const hText = hRow.map((_, idx) => String(readCell(hRow, idx) || '').trim());
+          const cUni = hText.indexOf('统一货号');
+          const cArt = hText.indexOf('货号');
+          const cCol = findColIdx(hText, ['颜色']);
+          const cSz = findColIdx(hText, ['尺码']);
+          const cSt = hText.indexOf('店铺');
+          const cStClass = hText.indexOf('店铺归类');
+          const cDate = findColIdx(hText, ['日期', '销售日期']);
+          const cSales = findColIdx(hText, ['销量', '销售数量']);
+
+          for (let r = 1; r < aoa.length; r++) {
+            const row = aoa[r];
+            if (!row) continue;
+            const uRaw = cUni !== -1 ? readCell(row, cUni) : '';
+            const aRaw = cArt !== -1 ? readCell(row, cArt) : '';
+            const rawCode = cleanCode(uRaw || aRaw);
+            if (!rawCode) continue;
+            const uCode = codeToUnifiedLocal.get(rawCode) || rawCode;
+            const color = String(readCell(row, cCol) || '标准色').trim();
+            const size = cleanSize(readCell(row, cSz) || '均码');
+            const rawStore = cSt !== -1 ? String(readCell(row, cSt) || '').trim() : '';
+            const rawStoreClass = cStClass !== -1 ? String(readCell(row, cStClass) || '').trim() : '';
+            const storeClass = rawStoreClass || storeMapLocal.get(rawStore) || rawStore || '全渠道';
+            const rawD = readCell(row, cDate);
+            let dParsed = dateCacheLocal.get(rawD);
+            if (dParsed === undefined) {
+              dParsed = parseSafeDate(rawD);
+              if (dateCacheLocal.size < 20000) dateCacheLocal.set(rawD, dParsed);
+            }
+            const { dateStr, yearStr } = dParsed;
+            const sales = parseSafeNumber(readCell(row, cSales));
+            rawSalesRowCount++;
+
+            if (dateStr) {
+              if (!minD || dateStr < minD) minD = dateStr;
+              if (!maxD || dateStr > maxD) maxD = dateStr;
+            }
+            const aggKey = `${uCode}	${color}	${size}	${storeClass}	${dateStr}`;
+            const exist = salesPreAgg.get(aggKey);
+            if (exist) {
+              exist.sales += sales;
+            } else {
+              salesPreAgg.set(aggKey, { uCode, color, size, storeClass, dateStr, yearStr, sales });
+            }
+          }
+        }
+      }
+
+      return {
+        storeMapping,
+        products,
+        codeToUnifiedEntries: Array.from(codeToUnifiedLocal.entries()),
+        replenishmentRowCount,
+        replenishmentSheetFound,
+        replenishmentEntries,
+        replenishmentChannelEntries,
+        stockEntries: Array.from(stockMapLocal.entries()),
+        outEntries: Array.from(outMapLocal.entries()),
+        salesList: Array.from(salesPreAgg.values()),
+        rawSalesRowCount,
+        minD,
+        maxD
+      };
+    }
+
     function processArrayBufferWorkbook(buffer, fileName) {
       const overlay = document.getElementById('loading-overlay');
       const title = document.getElementById('loading-title');
@@ -2557,220 +3401,68 @@
       const step = document.getElementById('loading-step');
 
       overlay.classList.remove('hidden');
-      title.innerText = `正在解析: ${fileName}`;
-      bar.style.width = '35%';
-      percent.innerText = '35%';
-      step.innerText = '正在读取各工作表数据...';
+      title.innerText = `正在超快加载: ${fileName}`;
+      bar.style.width = '18%';
+      percent.innerText = '18%';
+      step.innerText = '启动80万行级高速流式解析引擎...';
+
+      const workerUrl = typeof Worker !== 'undefined' ? getExcelWorkerUrl() : null;
+      if (workerUrl) {
+        try {
+          const worker = new Worker(workerUrl);
+          const bufferCopy = buffer.slice ? buffer.slice(0) : buffer;
+          worker.onmessage = (evt) => {
+            const msg = evt.data || {};
+            if (msg.type === 'progress') {
+              bar.style.width = `${msg.pct}%`;
+              percent.innerText = `${msg.pct}%`;
+              step.innerText = msg.step || '正在高速解析...';
+            } else if (msg.type === 'done') {
+              worker.terminate();
+              bar.style.width = '100%';
+              percent.innerText = '100%';
+              step.innerText = '解析完成，正在渲染视图...';
+              applyParsedWorkbookPayload(msg);
+            } else if (msg.type === 'error') {
+              worker.terminate();
+              try {
+                const payload = parseWorkbookOnMainThreadFast(bufferCopy);
+                applyParsedWorkbookPayload(payload);
+              } catch (fallbackErr) {
+                console.error(fallbackErr);
+                overlay.classList.add('hidden');
+                showToast('解析文件失败，请检查文件格式', true);
+              }
+            }
+          };
+          worker.onerror = () => {
+            worker.terminate();
+            try {
+              const payload = parseWorkbookOnMainThreadFast(bufferCopy);
+              applyParsedWorkbookPayload(payload);
+            } catch (fallbackErr) {
+              console.error(fallbackErr);
+              overlay.classList.add('hidden');
+              showToast('解析文件失败，请检查文件格式', true);
+            }
+          };
+          worker.postMessage({ buffer }, [buffer]);
+          return;
+        } catch (wErr) {
+          // 回退至主线程高速AOA解析
+        }
+      }
 
       setTimeout(() => {
         try {
-          const wb = XLSX.read(buffer, { type: 'array', dense: true });
-          STORE.products.clear();
-          STORE.codeToUnified.clear();
-          STORE.salesList = [];
-          STORE.stockMap.clear();
-          STORE.outMap.clear();
-          STORE.replenishmentMap.clear();
-          STORE.replenishmentChannelMap.clear();
-          STORE.replenishChannels.clear();
-          ARTICLE_DATE_FILTERS.clear();
-          STORE.storeMapping.clear();
-          STORE.stockColorsByArticle.clear();
-          STORE.categories.clear();
-          STORE.stores.clear();
-          STORE.statuses.clear();
-          STORE.seasons.clear();
-          STORE.years.clear();
-          CACHED_AGG_ITEMS = null;
-          REPLENISH_STATE.clear();
-
-          const findSheet = (kws) => {
-            const name = wb.SheetNames.find(n => kws.some(k => n.toLowerCase().includes(k.toLowerCase())));
-            return name ? wb.Sheets[name] : null;
-          };
-
-          const sAux = findSheet(['辅助', '映射', 'mapping']);
-          if (sAux) {
-            const rows = XLSX.utils.sheet_to_json(sAux, { defval: '' });
-            rows.forEach(r => {
-              const st = String(r['店铺'] || '').trim();
-              const stClass = String(r['店铺归类'] || '').trim();
-              if (st && stClass) STORE.storeMapping.set(st, stClass);
-            });
-          }
-
-          const sProd = findSheet(['商品资料', '商品', '资料', 'product']);
-          if (sProd) {
-            const rows = XLSX.utils.sheet_to_json(sProd, { defval: '' });
-            rows.forEach(r => {
-              const orig = cleanCode(r['货号']);
-              const uCode = cleanCode(r['统一货号'] || orig);
-              if (!uCode) return;
-              if (orig) STORE.codeToUnified.set(orig, uCode);
-              STORE.codeToUnified.set(uCode, uCode);
-              const pObj = {
-                unifiedCode: uCode,
-                originalCode: orig || uCode,
-                imgUrl: String(r['图片链接'] || r['图片'] || `https://placehold.co/120x120/f8fafc/64748b?text=${uCode}`).trim(),
-                year: String(r['年份'] || '').trim(),
-                season: String(r['季节'] || '').trim(),
-                cat2: String(r['二级类目'] || '').trim(),
-                cat4: String(r['四级类目'] || r['商品类目'] || '').trim(),
-                status: String(r['货品状态'] || r['新旧款'] || '').trim(),
-                isSame: String(r['是否同款'] || '').trim()
-              };
-              STORE.products.set(uCode, pObj);
-              if (pObj.cat4) STORE.categories.add(pObj.cat4);
-              if (pObj.status) STORE.statuses.add(pObj.status);
-              if (pObj.season) STORE.seasons.add(pObj.season);
-              if (pObj.year) STORE.years.add(pObj.year);
-            });
-          }
-
-          // 新增补单表：按统一货号汇总补单数量；若统一货号为空，则通过货号映射到统一货号。
-          let replenishmentRowCount = 0;
-          let replenishmentSheetFound = false;
-          const replenishSheetName = wb.SheetNames.find(name => /补单表|补单数据|补货单|replenishment|restock/i.test(name))
-            || wb.SheetNames.find(name => name.includes('补单'));
-          const sReplenishment = replenishSheetName ? wb.Sheets[replenishSheetName] : null;
-          if (sReplenishment) {
-            const headerRow = XLSX.utils.sheet_to_json(sReplenishment, { header: 1, defval: '' })[0] || [];
-            const headerText = headerRow.map(v => String(v).trim());
-            const qtyHeader = headerText.includes('补单数量') ? '补单数量'
-              : (headerText.includes('补单量') ? '补单量' : (headerText.includes('订货数量') ? '订货数量' : ''));
-            const channelHeader = headerText.find(h => /补单渠道|补货渠道|渠道/.test(h)) || '';
-            const hasArticleHeader = headerText.includes('货号');
-            // 防止把系统导出的“颜色补单分配”结果表误识别成原始补单数据表。
-            if (qtyHeader && hasArticleHeader) {
-              replenishmentSheetFound = true;
-              const rows = XLSX.utils.sheet_to_json(sReplenishment, { defval: '' });
-              rows.forEach(r => {
-                const rawArticle = cleanCode(r['货号']);
-                const rawUnified = cleanCode(r['统一货号']);
-                const uCode = rawUnified || STORE.codeToUnified.get(rawArticle) || rawArticle;
-                const qty = parseSafeNumber(r[qtyHeader]);
-                const chVal = channelHeader ? String(r[channelHeader] || '').trim() : '';
-                if (!uCode) return;
-                if (rawArticle) STORE.codeToUnified.set(rawArticle, uCode);
-                STORE.codeToUnified.set(uCode, uCode);
-                STORE.replenishmentMap.set(uCode, (STORE.replenishmentMap.get(uCode) || 0) + qty);
-                if (chVal) {
-                  const prevCh = STORE.replenishmentChannelMap.get(uCode) || '';
-                  const parts = prevCh ? prevCh.split(' / ') : [];
-                  if (!parts.includes(chVal)) {
-                    parts.push(chVal);
-                    STORE.replenishmentChannelMap.set(uCode, parts.join(' / '));
-                  }
-                  STORE.replenishChannels.add(chVal);
-                }
-                replenishmentRowCount++;
-              });
-            }
-          }
-
-          const sStock = findSheet(['库存数据', '库存', 'stock']);
-          if (sStock) {
-            const rows = XLSX.utils.sheet_to_json(sStock, { defval: '' });
-            rows.forEach(r => {
-              const rawCode = cleanCode(r['统一货号'] || r['货号']);
-              const uCode = STORE.codeToUnified.get(rawCode) || rawCode;
-              if (!uCode) return;
-              const color = String(r['颜色'] || '标准色').trim();
-              const size = cleanSize(r['尺码'] || '均码');
-              const inStock = parseSafeNumber(r['在仓库存'] !== undefined ? r['在仓库存'] : r['现库存']);
-              const inTransit = parseSafeNumber(r['在途库存'] !== undefined ? r['在途库存'] : r['未出']);
-              const key = `${uCode}||${color}||${size}`;
-              const exist = STORE.stockMap.get(key);
-              if (exist) {
-                exist.inStock += inStock;
-                exist.inTransit += inTransit;
-              } else {
-                STORE.stockMap.set(key, { inStock, inTransit });
-              }
-              registerArticleColor(uCode, color);
-              if (size && !STORE.availableSizes.includes(size)) STORE.availableSizes.push(size);
-            });
-          }
-
-          const sOut = findSheet(['缺货数据', '缺货', 'outstock']);
-          if (sOut) {
-            const rows = XLSX.utils.sheet_to_json(sOut, { defval: '' });
-            rows.forEach(r => {
-              const rawCode = cleanCode(r['统一货号'] || r['货号']);
-              const uCode = STORE.codeToUnified.get(rawCode) || rawCode;
-              if (!uCode) return;
-              const color = String(r['颜色'] || '标准色').trim();
-              const size = cleanSize(r['尺码'] || '均码');
-              const outQty = parseSafeNumber(r['缺货数量'] !== undefined ? r['缺货数量'] : r['缺货']);
-              const key = `${uCode}||${color}||${size}`;
-              STORE.outMap.set(key, (STORE.outMap.get(key) || 0) + outQty);
-              registerArticleColor(uCode, color);
-            });
-          }
-
-          const sSales = findSheet(['销售数据', '销售', '流水', 'sales']) || wb.Sheets[wb.SheetNames[0]];
-          let minD = '';
-          let maxD = '';
-          if (sSales) {
-            const rows = XLSX.utils.sheet_to_json(sSales, { defval: '' });
-            rows.forEach(r => {
-              const rawCode = cleanCode(r['统一货号'] || r['货号']);
-              const uCode = STORE.codeToUnified.get(rawCode) || rawCode;
-              if (!uCode) return;
-              const color = String(r['颜色'] || '标准色').trim();
-              const size = cleanSize(r['尺码'] || '均码');
-              const rawStore = String(r['店铺'] || '').trim();
-              const storeClass = String(r['店铺归类'] || STORE.storeMapping.get(rawStore) || rawStore || '全渠道').trim();
-              const { dateStr, yearStr } = parseSafeDate(r['日期'] || r['销售日期']);
-              const sales = parseSafeNumber(r['销量'] !== undefined ? r['销量'] : r['销售数量']);
-
-              if (dateStr) {
-                if (!minD || dateStr < minD) minD = dateStr;
-                if (!maxD || dateStr > maxD) maxD = dateStr;
-              }
-              STORE.salesList.push({ uCode, color, size, storeClass, dateStr, yearStr, sales });
-              if (!STORE.products.has(uCode)) {
-                STORE.products.set(uCode, {
-                  unifiedCode: uCode,
-                  originalCode: uCode,
-                  imgUrl: `https://placehold.co/120x120/f8fafc/64748b?text=${uCode}`,
-                  year: yearStr || '2026',
-                  season: '四季',
-                  cat2: '鞋类',
-                  cat4: '未分类',
-                  status: '正常在售',
-                  isSame: '是'
-                });
-              }
-              if (size && !STORE.availableSizes.includes(size)) STORE.availableSizes.push(size);
-            });
-          }
-
-          if (minD && maxD) {
-            STORE.detectedMinDate = minD;
-            STORE.detectedMaxDate = maxD;
-            FILTERS.dateStart = minD;
-            FILTERS.dateEnd = maxD;
-            document.getElementById('filter-date-start').value = minD;
-            document.getElementById('filter-date-end').value = maxD;
-          }
-
-          STORE.availableSizes.sort((a, b) => (parseFloat(a) || 0) - (parseFloat(b) || 0));
-          STORE.expandedArticles.clear();
-          Array.from(STORE.products.keys()).slice(0, 2).forEach(k => STORE.expandedArticles.add(k));
-
-          refreshSalesMetadata();
-          updateDropdownOptions();
-          FILTERS.currentPage = 1;
-          overlay.classList.add('hidden');
-          renderAll(true);
-          showToast(`解析成功！加载 ${STORE.salesList.length.toLocaleString()} 条销售数据、${replenishmentRowCount.toLocaleString()} 条补单记录，聚合 ${STORE.products.size} 款商品！${replenishmentSheetFound ? '' : '未识别到补单表，补单数量默认为0。'}`);
+          const payload = parseWorkbookOnMainThreadFast(buffer);
+          applyParsedWorkbookPayload(payload);
         } catch (err) {
           console.error(err);
           overlay.classList.add('hidden');
           showToast('解析文件失败，请检查文件格式', true);
         }
-      }, 50);
+      }, 20);
     }
 
     window.downloadStandardTemplate = downloadStandardTemplate;
@@ -5089,6 +5781,7 @@
         const demoArticles = [
           {
             uCode: 'G16M171046',
+            designCode: 'SJ-171046',
             cat4: '户外休闲鞋',
             status: '正常在售',
             season: '四季',
@@ -5102,6 +5795,7 @@
           },
           {
             uCode: 'G15M852058',
+            designCode: 'SJ-852058',
             cat4: '户外休闲鞋',
             status: '新品',
             season: '四季',
@@ -5117,6 +5811,7 @@
           },
           {
             uCode: 'G16S852004',
+            designCode: 'SJ-852004',
             cat4: '登山鞋',
             status: '正常在售',
             season: '春季',
@@ -5131,6 +5826,7 @@
           },
           {
             uCode: 'G16S852070',
+            designCode: 'SJ-852070',
             cat4: '越野跑鞋',
             status: '新品',
             season: '夏季',
@@ -5153,6 +5849,7 @@
           STORE.products.set(item.uCode, {
             unifiedCode: item.uCode,
             originalCode: item.uCode,
+            designCode: item.designCode || '',
             imgUrl: item.img,
             year: item.year,
             season: item.season,
@@ -5478,14 +6175,14 @@
         ['库存公式', '总库存 = 现库存 + 未出 + 补单数量 - 缺货数量'],
         ['分配规则', '颜色补单量为12的倍数；颜色内按尺码销量占比分配，尺码数量按2的倍数分配'],
         [],
-        ['货号', '分组', '颜色', '指标', ...sizes, '合计']
+        ['货号', '设计号', '补单渠道', '分组', '颜色', '指标', ...sizes, '合计']
       ];
 
       const replenishmentRows = [
-        ['货号', '颜色', '颜色销量', '颜色销量占比', '现库存', '未出', '缺货数量', '颜色补单量(12的倍数)', '颜色总库存(含补单)']
+        ['货号', '设计号', '补单渠道', '颜色', '颜色销量', '颜色销量占比', '现库存', '未出', '缺货数量', '颜色补单量(12的倍数)', '颜色总库存(含补单)']
       ];
       const colorAnalysisRows = [
-        ['货号', '分组', '颜色', '期间销量', '现库存', '未出', '缺货数量', '补单数量', '总库存(含补单)', '销量占比', '现库存占比', '总库存占比', '总库存库销差', '年售罄率', '月存销比', '本月销量']
+        ['货号', '设计号', '补单渠道', '分组', '颜色', '期间销量', '现库存', '未出', '缺货数量', '补单数量', '总库存(含补单)', '销量占比', '现库存占比', '总库存占比', '总库存库销差', '年售罄率', '月存销比', '本月销量']
       ];
 
       function mapVal(map, size) { return map && map.get ? (map.get(size) || 0) : 0; }
@@ -5494,8 +6191,10 @@
         const inStockTotal = group.inStockTotal;
         const stockTotal = group.stockTotal;
         const maps = group.maps;
+        const designCode = (item.product && item.product.designCode) ? item.product.designCode : getArticleDesignCode(item.uCode);
+        const replenishChannel = getArticleReplenishmentChannel(item.uCode);
         metricDefs.forEach(metric => {
-          const row = [item.uCode, groupName === '总计' ? '款式汇总' : '颜色明细', groupName, metric.label];
+          const row = [item.uCode, designCode, replenishChannel, groupName === '总计' ? '款式汇总' : '颜色明细', groupName, metric.label];
           sizes.forEach(size => {
             const sales = mapVal(maps.sales, size);
             const inStock = mapVal(maps.inStock, size);
@@ -5581,9 +6280,11 @@
             maps: sizeMaps
           });
 
+          const itemDesignCode = (item.product && item.product.designCode) ? item.product.designCode : getArticleDesignCode(item.uCode);
+          const itemReplenishChannel = getArticleReplenishmentChannel(item.uCode);
           const colorSalesShare = item.totalSales > 0 ? color.sales / item.totalSales : 0;
           replenishmentRows.push([
-            item.uCode, color.color, color.sales, colorSalesShare, color.inStock, color.inTransit,
+            item.uCode, itemDesignCode, itemReplenishChannel, color.color, color.sales, colorSalesShare, color.inStock, color.inTransit,
             color.out, color.replenishment || 0, color.totalStock
           ]);
 
@@ -5593,16 +6294,18 @@
           const sellthrough = (color.yearSales + color.totalStock) > 0 ? color.yearSales / (color.yearSales + color.totalStock) : 0;
           const monthlyRatio = color.monthSales > 0 ? color.inStock / color.monthSales : null;
           colorAnalysisRows.push([
-            item.uCode, '颜色明细', color.color, color.sales, color.inStock, color.inTransit,
+            item.uCode, itemDesignCode, itemReplenishChannel, '颜色明细', color.color, color.sales, color.inStock, color.inTransit,
             color.out, color.replenishment || 0, color.totalStock, colorSalesShare, inStockShare,
             stockShare, diff, sellthrough, monthlyRatio, color.monthSales
           ]);
         });
 
+        const itemDesignCode = (item.product && item.product.designCode) ? item.product.designCode : getArticleDesignCode(item.uCode);
+        const itemReplenishChannel = getArticleReplenishmentChannel(item.uCode);
         const totalSellthrough = (item.totalYearSales + item.totalStock) > 0 ? item.totalYearSales / (item.totalYearSales + item.totalStock) : 0;
         const totalMonthlyRatio = item.monthSales > 0 ? item.totalInStock / item.monthSales : null;
         colorAnalysisRows.push([
-          item.uCode, '款式汇总', '总计', item.totalSales, item.totalInStock, item.totalInTransit,
+          item.uCode, itemDesignCode, itemReplenishChannel, '款式汇总', '总计', item.totalSales, item.totalInStock, item.totalInTransit,
           item.totalOut, item.totalReplenishment || 0, item.totalStock,
           item.totalSales > 0 ? 1 : 0, item.totalInStock > 0 ? 1 : 0,
           item.totalStock > 0 ? 1 : 0, 0,
@@ -5612,22 +6315,22 @@
 
       const wsMatrix = XLSX.utils.aoa_to_sheet(matrixRows);
       wsMatrix['!cols'] = [
-        { wch: 18 }, { wch: 12 }, { wch: 18 }, { wch: 18 },
+        { wch: 18 }, { wch: 18 }, { wch: 22 }, { wch: 12 }, { wch: 18 }, { wch: 18 },
         ...sizes.map(() => ({ wch: 10 })), { wch: 12 }
       ];
-      wsMatrix['!freeze'] = { xSplit: 4, ySplit: 7, topLeftCell: 'E8', activePane: 'bottomRight', state: 'frozen' };
-      wsMatrix['!autofilter'] = { ref: `A7:${XLSX.utils.encode_col(4 + sizes.length)}${matrixRows.length}` };
+      wsMatrix['!freeze'] = { xSplit: 6, ySplit: 7, topLeftCell: 'G8', activePane: 'bottomRight', state: 'frozen' };
+      wsMatrix['!autofilter'] = { ref: `A7:${XLSX.utils.encode_col(6 + sizes.length)}${matrixRows.length}` };
       XLSX.utils.book_append_sheet(wb, wsMatrix, '按尺码矩阵');
 
       const wsReplenish = XLSX.utils.aoa_to_sheet([
         ['商品智能化配码补单系统 - 颜色补单分配明细'],
         ['颜色补单量必须为12的倍数；按尺码分配数量以2的倍数为单位进行智能分配。'],
-        ['货号', '颜色', '颜色销量', '颜色销量占比', '现库存', '未出', '缺货数量', '颜色补单量(12的倍数)', '颜色总库存(含补单)'],
+        ['货号', '设计号', '补单渠道', '颜色', '颜色销量', '颜色销量占比', '现库存', '未出', '缺货数量', '颜色补单量(12的倍数)', '颜色总库存(含补单)'],
         ...replenishmentRows.slice(1)
       ]);
-      wsReplenish['!cols'] = [{ wch: 18 }, { wch: 18 }, { wch: 12 }, { wch: 14 }, { wch: 12 }, { wch: 12 }, { wch: 12 }, { wch: 22 }, { wch: 20 }];
-      wsReplenish['!freeze'] = { xSplit: 2, ySplit: 3, topLeftCell: 'C4', activePane: 'bottomRight', state: 'frozen' };
-      wsReplenish['!autofilter'] = { ref: `A3:I${Math.max(3, replenishmentRows.length + 2)}` };
+      wsReplenish['!cols'] = [{ wch: 18 }, { wch: 18 }, { wch: 22 }, { wch: 18 }, { wch: 12 }, { wch: 14 }, { wch: 12 }, { wch: 12 }, { wch: 12 }, { wch: 22 }, { wch: 20 }];
+      wsReplenish['!freeze'] = { xSplit: 4, ySplit: 3, topLeftCell: 'E4', activePane: 'bottomRight', state: 'frozen' };
+      wsReplenish['!autofilter'] = { ref: `A3:K${Math.max(3, replenishmentRows.length + 2)}` };
       XLSX.utils.book_append_sheet(wb, wsReplenish, '颜色补单分配');
 
       const wsColor = XLSX.utils.aoa_to_sheet([
@@ -5637,16 +6340,16 @@
         ...colorAnalysisRows.slice(1)
       ]);
       wsColor['!cols'] = [
-        { wch: 18 }, { wch: 12 }, { wch: 18 }, { wch: 12 }, { wch: 12 }, { wch: 12 },
+        { wch: 18 }, { wch: 18 }, { wch: 22 }, { wch: 12 }, { wch: 18 }, { wch: 12 }, { wch: 12 }, { wch: 12 },
         { wch: 12 }, { wch: 12 }, { wch: 16 }, { wch: 12 }, { wch: 12 }, { wch: 12 },
         { wch: 14 }, { wch: 12 }, { wch: 12 }, { wch: 12 }
       ];
-      wsColor['!freeze'] = { xSplit: 3, ySplit: 3, topLeftCell: 'D4', activePane: 'bottomRight', state: 'frozen' };
-      wsColor['!autofilter'] = { ref: `A3:P${Math.max(3, colorAnalysisRows.length + 2)}` };
+      wsColor['!freeze'] = { xSplit: 5, ySplit: 3, topLeftCell: 'F4', activePane: 'bottomRight', state: 'frozen' };
+      wsColor['!autofilter'] = { ref: `A3:R${Math.max(3, colorAnalysisRows.length + 2)}` };
       XLSX.utils.book_append_sheet(wb, wsColor, '按颜色分析');
 
       // 百分比列设置为Excel百分比格式，保持数值可继续参与计算。
-      const percentColsColor = [9, 10, 11, 12, 13];
+      const percentColsColor = [11, 12, 13, 14, 15];
       function setColumnNumberFormat(ws, colIndexes, startRow) {
         const range = XLSX.utils.decode_range(ws['!ref']);
         for (let r = startRow; r <= range.e.r; r++) {
@@ -5660,10 +6363,10 @@
       // 矩阵表中销量/库存占比与偏差列按指标类型切换格式。
       const matrixRange = XLSX.utils.decode_range(wsMatrix['!ref']);
       for (let r = 7; r <= matrixRange.e.r; r++) {
-        const metricCell = wsMatrix[XLSX.utils.encode_cell({ r, c: 3 })];
+        const metricCell = wsMatrix[XLSX.utils.encode_cell({ r, c: 5 })];
         const label = metricCell ? metricCell.v : '';
         if (['销量占比', '现库存占比', '总库存占比', '现库销占比差', '总库销占比差'].includes(label)) {
-          for (let c = 4; c <= 4 + sizes.length; c++) {
+          for (let c = 6; c <= 6 + sizes.length; c++) {
             const addr = XLSX.utils.encode_cell({ r, c });
             if (wsMatrix[addr] && typeof wsMatrix[addr].v === 'number') wsMatrix[addr].z = '0.0%;[Red]-0.0%';
           }
@@ -5671,7 +6374,7 @@
       }
       const replenishRange = XLSX.utils.decode_range(wsReplenish['!ref']);
       for (let r = 3; r <= replenishRange.e.r; r++) {
-        const cell = wsReplenish[XLSX.utils.encode_cell({ r, c: 3 })];
+        const cell = wsReplenish[XLSX.utils.encode_cell({ r, c: 5 })];
         if (cell && typeof cell.v === 'number') cell.z = '0.0%';
       }
 
