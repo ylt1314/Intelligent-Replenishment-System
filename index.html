@@ -1461,8 +1461,64 @@
       showToast(`已重置货号 ${uCode} 的销售日期为全局日期区间`);
     }
 
+    function getDaysInFeb(year) {
+      const y = Number(year) || 2026;
+      return ((y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0)) ? 29 : 28;
+    }
+
+    function getSeasonalDateRange(p) {
+      const season = (p && p.season) ? String(p.season).trim() : '';
+      if (!season || season.includes('四季')) return null;
+      const isSpringSummer = /春|夏/.test(season);
+      const isAutumnWinter = /秋|冬/.test(season);
+      if (!isSpringSummer && !isAutumnWinter) return null;
+
+      const fallbackYear = (STORE.detectedMaxDate && STORE.detectedMaxDate.length >= 4)
+        ? parseInt(STORE.detectedMaxDate.substring(0, 4), 10)
+        : (FILTERS.dateEnd && FILTERS.dateEnd.length >= 4 ? parseInt(FILTERS.dateEnd.substring(0, 4), 10) : new Date().getFullYear());
+      const prodYear = (p && p.year && /^\d{4}$/.test(String(p.year).trim()))
+        ? parseInt(String(p.year).trim(), 10)
+        : fallbackYear;
+
+      if (isSpringSummer) {
+        return {
+          start: `${prodYear}-03-01`,
+          end: `${prodYear}-08-31`,
+          label: '春夏3-8月'
+        };
+      }
+
+      const minD = STORE.detectedMinDate || FILTERS.dateStart || '';
+      const maxD = STORE.detectedMaxDate || FILTERS.dateEnd || '';
+      const candA = { start: `${prodYear - 1}-09-01`, end: `${prodYear}-02-${getDaysInFeb(prodYear)}`, label: '秋冬9-2月' };
+      const candB = { start: `${prodYear}-09-01`, end: `${prodYear + 1}-02-${getDaysInFeb(prodYear + 1)}`, label: '秋冬9-2月' };
+      const overlapA = (!minD || candA.end >= minD) && (!maxD || candA.start <= maxD);
+      const overlapB = (!minD || candB.end >= minD) && (!maxD || candB.start <= maxD);
+      if (overlapA && !overlapB) return candA;
+      return candB;
+    }
+
+    function applySeasonalDateDefaults() {
+      STORE.products.forEach((p, uCode) => {
+        const range = getSeasonalDateRange(p);
+        if (range && !ARTICLE_DATE_FILTERS.has(uCode)) {
+          ARTICLE_DATE_FILTERS.set(uCode, { start: range.start, end: range.end });
+        }
+      });
+    }
+
+    function applySingleSeasonalDate(uCode) {
+      const p = STORE.products.get(uCode);
+      const range = getSeasonalDateRange(p);
+      if (!range) return;
+      ARTICLE_DATE_FILTERS.set(uCode, { start: range.start, end: range.end });
+      renderAll(true);
+      showToast(`已将 ${uCode}（${p.season}）销售日期设为${range.label}：${range.start} 至 ${range.end}`);
+    }
+
     window.setArticleDateFilter = setArticleDateFilter;
     window.resetArticleDateFilter = resetArticleDateFilter;
+    window.applySingleSeasonalDate = applySingleSeasonalDate;
 
     // 补单分配状态以货号/颜色为键保存，筛选、翻页和重新渲染时不会丢失。
     const REPLENISH_STATE = new Map();
@@ -3082,6 +3138,7 @@
       Array.from(STORE.products.keys()).slice(0, 2).forEach(k => STORE.expandedArticles.add(k));
 
       refreshSalesMetadata();
+      applySeasonalDateDefaults();
       updateDropdownOptions();
       FILTERS.currentPage = 1;
       document.getElementById('loading-overlay').classList.add('hidden');
@@ -4300,11 +4357,20 @@
           tdIcon.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-gray-400 inline-block"></span>`;
           frag.appendChild(tdIcon);
 
+          const seasonText = (p && p.season) ? p.season : '未标注';
+          const seasonalRange = getSeasonalDateRange(p);
+          const isSS = /春|夏/.test(seasonText) && !/四季/.test(seasonText);
+          const isAW = /秋|冬/.test(seasonText) && !/四季/.test(seasonText);
+          const seasonBadgeCls = isSS
+            ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
+            : (isAW ? 'bg-amber-50 border-amber-200 text-amber-800' : 'bg-slate-100 border-slate-200 text-slate-600');
+
           const tdCodeAndImg = document.createElement('td');
           tdCodeAndImg.className = 'font-bold text-center py-2 px-2';
           tdCodeAndImg.rowSpan = rSpan;
           tdCodeAndImg.innerHTML = `
             <div class="flex flex-col items-center justify-center space-y-1.5">
+              <div class="px-2 py-0.5 rounded border ${seasonBadgeCls} text-[11px] font-semibold leading-tight">季节：${seasonText}</div>
               <button type="button" onclick="openStoreColorModal('${uCode}')" class="px-2.5 py-1 rounded border border-blue-300 hover:border-blue-500 bg-transparent text-blue-600 hover:text-blue-700 font-bold transition flex items-center space-x-1.5 cursor-pointer" title="点击查看该款不同店铺归类与颜色的库销明细弹窗">
                 <span>${uCode}</span>
                 <i class="fa-solid fa-store text-[10px] text-blue-500"></i>
@@ -4327,6 +4393,9 @@
           const resetDateBtnHtml = artRange.isCustom
             ? `<button type="button" onclick="resetArticleDateFilter('${uCode}')" class="text-[9px] text-amber-700 hover:text-rose-600 underline leading-none" title="恢复为顶部全局销售日期">重置</button>`
             : '';
+          const seasonalQuickBtnHtml = seasonalRange
+            ? `<button type="button" onclick="applySingleSeasonalDate('${uCode}')" class="w-full py-0.5 rounded text-[9px] font-semibold leading-tight border ${isSS ? 'bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100' : 'bg-amber-50 border-amber-200 text-amber-800 hover:bg-amber-100'} transition cursor-pointer" title="点击应用${seasonalRange.label}销售日期">${seasonalRange.label}</button>`
+            : '';
           tdDateCol.innerHTML = `
             <div class="inline-flex flex-col items-center w-[112px] p-1 rounded border ${artRange.isCustom ? 'border-amber-300 bg-amber-50/50' : 'border-slate-200 bg-slate-50/60'} space-y-0.5">
               <div class="w-full flex items-center justify-between px-0.5">
@@ -4335,6 +4404,7 @@
               </div>
               <input type="date" value="${artRange.start}" onchange="setArticleDateFilter('${uCode}', 'start', this.value)" class="w-[104px] border border-slate-200 rounded px-1 py-0 text-[10px] font-mono text-slate-700 bg-white outline-none focus:border-sky-500 leading-tight h-5" title="调整该款起始销售日期（同步按尺码视图）" />
               <input type="date" value="${artRange.end}" onchange="setArticleDateFilter('${uCode}', 'end', this.value)" class="w-[104px] border border-slate-200 rounded px-1 py-0 text-[10px] font-mono text-slate-700 bg-white outline-none focus:border-sky-500 leading-tight h-5" title="调整该款截止销售日期（同步按尺码视图）" />
+              ${seasonalQuickBtnHtml}
             </div>
           `;
           frag.appendChild(tdDateCol);
@@ -5910,6 +5980,7 @@
         setTimeout(() => {
           overlay.classList.add('hidden');
           refreshSalesMetadata();
+          applySeasonalDateDefaults();
           updateDropdownOptions();
           FILTERS.currentPage = 1;
           renderAll(true);
