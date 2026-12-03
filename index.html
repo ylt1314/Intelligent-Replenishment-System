@@ -2171,7 +2171,14 @@
           return;
         }
         setSingleColorReplenishment(uCode, color, normalized);
-        showToast(`${color}补单量已调整为 ${normalized.toLocaleString()} 件，已同步至尺码明细`);
+        const fixedTotal = getArticleFixedReplenishmentTotal(uCode);
+        const sumColors = getArticleReplenishmentTotal(uCode);
+        if (fixedTotal > 0 && sumColors !== fixedTotal) {
+          const diff = sumColors - fixedTotal;
+          showToast(`${color}补单量已调整为 ${normalized.toLocaleString()}（分色合计 ${sumColors.toLocaleString()}，补单总数 ${fixedTotal.toLocaleString()}，差额 ${diff > 0 ? '+' + diff.toLocaleString() : diff.toLocaleString()}）`);
+        } else {
+          showToast(`${color}补单量已调整为 ${normalized.toLocaleString()} 件，已同步至尺码明细`);
+        }
         renderAll(true);
       });
 
@@ -4149,13 +4156,27 @@
           const sumColorsRepTotal = getArticleReplenishmentTotal(cfg.uCode);
           const displayArticleRepTotal = fixedArticleRepTotal > 0 ? fixedArticleRepTotal : sumColorsRepTotal;
           const repDiff = fixedArticleRepTotal > 0 ? (sumColorsRepTotal - fixedArticleRepTotal) : 0;
-          const repSubHint = (fixedArticleRepTotal > 0 && repDiff !== 0)
-            ? `<span class="text-[9px] ${repDiff > 0 ? 'text-rose-600' : 'text-amber-600'} font-normal leading-tight">分色合计 ${sumColorsRepTotal.toLocaleString()}</span>`
-            : '';
+          const hasRepMismatch = fixedArticleRepTotal > 0 && repDiff !== 0;
+          const repCardCls = hasRepMismatch
+            ? (repDiff > 0 ? 'border-rose-300 bg-rose-50/80' : 'border-amber-300 bg-amber-50/80')
+            : 'border-emerald-200 bg-emerald-50/70';
+          const repValCls = hasRepMismatch
+            ? (repDiff > 0 ? 'text-rose-700' : 'text-amber-700')
+            : 'text-emerald-700';
+          let repSubHint = '';
+          if (hasRepMismatch) {
+            const diffText = repDiff > 0 ? `+${repDiff.toLocaleString()} (超出)` : `${repDiff.toLocaleString()} (不足)`;
+            repSubHint = `
+              <span class="text-[9px] text-slate-600 font-normal leading-tight mt-0.5">分色合计 ${sumColorsRepTotal.toLocaleString()}</span>
+              <span class="mt-0.5 px-1.5 py-0.5 rounded ${repDiff > 0 ? 'bg-rose-100 text-rose-700 border border-rose-200' : 'bg-amber-100 text-amber-800 border border-amber-200'} text-[10px] font-bold font-mono leading-tight">差额 ${diffText}</span>
+            `;
+          } else if (fixedArticleRepTotal > 0) {
+            repSubHint = `<span class="text-[9px] text-emerald-600 font-medium leading-tight mt-0.5">分色合计一致</span>`;
+          }
           const articleRepTotalBadgeHtml = `
-            <div class="w-full rounded-lg border border-emerald-200 bg-emerald-50/70 px-1.5 py-1 flex flex-col items-center shadow-2xs" title="与按颜色视图同步的该款补单总数量">
+            <div class="w-full rounded-lg border ${repCardCls} px-1.5 py-1 flex flex-col items-center shadow-2xs" title="与按颜色视图同步的该款补单总数量">
               <span class="text-[10px] font-bold text-gray-800 leading-tight">补单总数量</span>
-              <span class="text-xs font-extrabold font-mono text-emerald-700 leading-tight mt-0.5">${displayArticleRepTotal.toLocaleString()}</span>
+              <span class="text-xs font-extrabold font-mono ${repValCls} leading-tight mt-0.5">${displayArticleRepTotal.toLocaleString()}</span>
               ${repSubHint}
             </div>
           `;
