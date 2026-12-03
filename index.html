@@ -4106,9 +4106,26 @@
             ? `<div class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-semibold leading-tight" title="补单渠道：${repChannel}"><i class="fa-solid fa-truck-fast text-[10px] mr-1"></i>补单渠道：${repChannel}</div>`
             : `<div class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-500 text-[11px] font-normal leading-tight">补单渠道：未配置</div>`;
           const artRange = getArticleDateRange(cfg.uCode);
-          const dateBadge = artRange.isCustom
-            ? `<div class="px-1.5 py-0.5 rounded bg-amber-50 border border-amber-200 text-amber-700 text-[10px] font-mono leading-tight" title="该款在按颜色视图设置了独立销售日期区间">${artRange.start} ~ ${artRange.end}</div>`
+          const seasonText = (cfg.product && cfg.product.season) ? cfg.product.season : '';
+          const seasonalRange = getSeasonalDateRange(cfg.product);
+          const isSS = /春|夏/.test(seasonText) && !/四季/.test(seasonText);
+          const resetDateBtnHtml = artRange.isCustom
+            ? `<button type="button" onclick="resetArticleDateFilter('${cfg.uCode}')" class="text-[9px] text-amber-700 hover:text-rose-600 underline leading-none cursor-pointer" title="恢复为顶部全局销售日期">重置</button>`
             : '';
+          const seasonalQuickBtnHtml = seasonalRange
+            ? `<button type="button" onclick="applySingleSeasonalDate('${cfg.uCode}')" class="w-full py-0.5 rounded text-[9px] font-semibold leading-tight border ${isSS ? 'bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100' : 'bg-amber-50 border-amber-200 text-amber-800 hover:bg-amber-100'} transition cursor-pointer" title="点击应用${seasonalRange.label}销售日期（与按颜色视图双向同步）">${seasonalRange.label}</button>`
+            : '';
+          const dateSyncPickerHtml = `
+            <div class="no-print inline-flex flex-col items-center w-[114px] p-1 rounded border ${artRange.isCustom ? 'border-amber-300 bg-amber-50/50' : 'border-slate-200 bg-slate-50/60'} space-y-0.5">
+              <div class="w-full flex items-center justify-between px-0.5">
+                <span class="text-[9px] text-slate-500 font-medium leading-none">销售日期</span>
+                ${resetDateBtnHtml}
+              </div>
+              <input type="date" value="${artRange.start}" onchange="setArticleDateFilter('${cfg.uCode}', 'start', this.value)" class="w-[106px] border border-slate-200 rounded px-1 py-0 text-[10px] font-mono text-slate-700 bg-white outline-none focus:border-sky-500 leading-tight h-5" title="调整该款起始销售日期（与按颜色视图双向同步）" />
+              <input type="date" value="${artRange.end}" onchange="setArticleDateFilter('${cfg.uCode}', 'end', this.value)" class="w-[106px] border border-slate-200 rounded px-1 py-0 text-[10px] font-mono text-slate-700 bg-white outline-none focus:border-sky-500 leading-tight h-5" title="调整该款截止销售日期（与按颜色视图双向同步）" />
+              ${seasonalQuickBtnHtml}
+            </div>
+          `;
           tdCode.innerHTML = `
             <div class="flex flex-col items-start space-y-1.5">
               ${repChannelBadge}
@@ -4116,7 +4133,7 @@
                 <span>${cfg.uCode}</span>
                 <i class="fa-solid fa-store text-[10px] text-blue-500"></i>
               </button>
-              ${dateBadge}
+              ${dateSyncPickerHtml}
               <button type="button" onclick="printLandscapeSizeView('${cfg.uCode}')" class="no-print px-2 py-0.5 rounded border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-700 text-[11px] font-medium transition inline-flex items-center space-x-1 cursor-pointer" title="水平横向打印该款尺码配码表，方便截图">
                 <i class="fa-solid fa-print text-[10px]"></i>
                 <span>横向打印配码</span>
@@ -4128,11 +4145,26 @@
           const tdImg = document.createElement('td');
           tdImg.className = 'border-t border-gray-200 text-center align-top py-2.5';
           tdImg.rowSpan = rowSpanCount;
+          const fixedArticleRepTotal = getArticleFixedReplenishmentTotal(cfg.uCode);
+          const sumColorsRepTotal = getArticleReplenishmentTotal(cfg.uCode);
+          const displayArticleRepTotal = fixedArticleRepTotal > 0 ? fixedArticleRepTotal : sumColorsRepTotal;
+          const repDiff = fixedArticleRepTotal > 0 ? (sumColorsRepTotal - fixedArticleRepTotal) : 0;
+          const repSubHint = (fixedArticleRepTotal > 0 && repDiff !== 0)
+            ? `<span class="text-[9px] ${repDiff > 0 ? 'text-rose-600' : 'text-amber-600'} font-normal leading-tight">分色合计 ${sumColorsRepTotal.toLocaleString()}</span>`
+            : '';
+          const articleRepTotalBadgeHtml = `
+            <div class="w-full rounded-lg border border-emerald-200 bg-emerald-50/70 px-1.5 py-1 flex flex-col items-center shadow-2xs" title="与按颜色视图同步的该款补单总数量">
+              <span class="text-[10px] font-bold text-gray-800 leading-tight">补单总数量</span>
+              <span class="text-xs font-extrabold font-mono text-emerald-700 leading-tight mt-0.5">${displayArticleRepTotal.toLocaleString()}</span>
+              ${repSubHint}
+            </div>
+          `;
           tdImg.innerHTML = `
             <div class="flex flex-col items-center space-y-1.5">
               <div class="w-16 h-16 mx-auto rounded-lg overflow-hidden border border-gray-200 bg-gray-50 flex items-center justify-center cursor-zoom-in group shadow-xs" onmouseenter="showHoverImage(event, '${cfg.colorImg}', '${cfg.uCode} - ${cfg.colorLabel}')" onmousemove="moveHoverImage(event)" onmouseleave="hideHoverImage()">
                 <img src="${cfg.colorImg}" alt="" class="w-full h-full object-cover group-hover:scale-110 transition duration-200" onerror="this.src='https://placehold.co/80x80/f1f5f9/94a3b8?text=Color'" />
               </div>
+              ${articleRepTotalBadgeHtml}
               <button type="button" onclick="openMonthlyTrendModal('${cfg.uCode}')" class="no-print px-2 py-0.5 rounded border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-semibold transition inline-flex items-center space-x-1 cursor-pointer shadow-2xs" title="点击查看该款每月销量趋势图与各颜色月度销量占比矩阵">
                 <i class="fa-solid fa-chart-line text-[10px]"></i>
                 <span>销量趋势</span>
